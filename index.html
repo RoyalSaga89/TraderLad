@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#090f1b">
+<title>TradeLab Demo</title>
+<style>
+:root{--bg:#090f1b;--panel:#111b2b;--panel2:#162338;--line:#24344b;--muted:#8fa1b8;--white:#edf4ff;--green:#20c997;--red:#ff647c;--blue:#6da8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:82px}
+header{padding:18px 18px 12px;display:flex;align-items:center;justify-content:space-between;background:#0b1422;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:800;letter-spacing:1.5px}.brand span{color:var(--green)}.demo{font-size:10px;color:var(--green);border:1px solid #176c5a;padding:5px 8px;border-radius:20px;letter-spacing:.7px}
+main{padding:16px;max-width:650px;margin:auto}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+h1{font-size:23px;margin:6px 0 2px}.sub{color:var(--muted);font-size:12px}
+.card{background:linear-gradient(145deg,#142238,#101a29);border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0}
+.balance{font-size:31px;font-weight:750;letter-spacing:-1px;margin:7px 0}.positive{color:var(--green)}.negative{color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.muted{color:var(--muted)}.small{font-size:11px}.divider{height:1px;background:var(--line);margin:14px 0}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0e1928;border-radius:12px;padding:12px}.metric b{display:block;font-size:16px;margin-top:5px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:16px 0}.pill{white-space:nowrap;padding:9px 13px;border:1px solid var(--line);border-radius:20px;color:var(--muted);background:transparent}.pill.active{background:#173a3a;border-color:#1c826c;color:#75e7c3}
+.chart{height:145px;width:100%;display:block;margin-top:10px}.asset{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.coin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#20324c;font-weight:800}.asset:last-child{border:0}
+button{border:0;border-radius:10px;padding:12px 14px;font-weight:700;background:var(--green);color:#061a17}.btn2{background:#1d2c42;color:var(--white)}.buy{background:#0d8b68;color:white}.sell{background:#b9435a;color:white}
+input,select{width:100%;padding:12px;background:#0b1523;color:var(--white);border:1px solid var(--line);border-radius:10px;margin:7px 0 12px;font-size:15px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b1422;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:10}.nav{color:var(--muted);font-size:10px;text-align:center;background:none;padding:5px}.nav.active{color:var(--green)}.nav i{display:block;font-style:normal;font-size:18px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}.tag{font-size:10px;padding:4px 7px;border-radius:6px;background:#183044;color:#8dc7ff}.notice{font-size:10px;line-height:1.5;color:#a9b7c9;background:#101d2e;border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:13px}
+.history{padding:11px 0;border-bottom:1px solid var(--line)}.history:last-child{border:0}
+</style>
+</head>
+<body>
+<header><div class="brand">TRADE<span>LAB</span></div><div class="demo">SIMULATION ACCOUNT</div></header>
+<main>
+<section class="page active" id="home">
+<div class="eyebrow">Personal trading account</div><h1>Ngô Hoàng Tú</h1><div class="sub">Account ID · TL-2025-0315</div>
+<div class="card">
+ <div class="row"><span class="eyebrow">Total account value</span><span class="tag" id="feedStatus">CONNECTING</span></div>
+ <div class="balance" id="total">$9,804.00</div>
+ <div class="row small"><span class="muted">Portfolio value · simulated</span><span class="positive">+ unrealized P&amp;L varies</span></div>
+ <div class="divider"></div><div class="metrics">
+  <div class="metric"><span class="muted small">Cash balance</span><b id="cash">$0.00</b></div>
+  <div class="metric"><span class="muted small">Invested assets</span><b id="invested">$9,804.00</b></div>
+ </div>
+</div>
+<div class="row"><b>Portfolio allocation</b><span class="muted small">Current snapshot</span></div>
+<div class="card">
+ <div class="asset"><div class="coin">₿</div><div style="flex:1"><b>Bitcoin</b><div class="muted small">BTC · 40% allocation</div></div><div style="text-align:right"><b id="btcHolding">$3,922</b><div class="positive small">40.0%</div></div></div>
+ <div class="asset"><div class="coin">Ł</div><div style="flex:1"><b>Litecoin</b><div class="muted small">LTC · 30% allocation</div></div><div style="text-align:right"><b id="ltcHolding">$2,941</b><div class="positive small">30.0%</div></div></div>
+ <div class="asset"><div class="coin">◆</div><div style="flex:1"><b>Ethereum</b><div class="muted small">ETH · 30% allocation</div></div><div style="text-align:right"><b id="ethHolding">$2,941</b><div class="positive small">30.0%</div></div></div>
+</div>
+<div class="row"><b>Account performance</b><span class="muted small">Historical simulation</span></div>
+<div class="card"><div class="row"><span class="muted small">Starting capital</span><b>$1,176</b></div><div class="row" style="margin-top:9px"><span class="muted small">Illustrative peak · Mar 2026</span><b class="positive">$15,700+</b></div><div class="row" style="margin-top:9px"><span class="muted small">Current portfolio snapshot</span><b>$9,804</b></div>
+<svg class="chart" viewBox="0 0 320 120" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#20c997" stop-opacity=".3"/><stop offset="1" stop-color="#20c997" stop-opacity="0"/></linearGradient></defs><path d="M0 105 L25 99 48 91 70 96 94 74 117 81 140 61 164 67 187 42 210 47 233 21 255 32 280 48 300 56 320 62 L320 120 L0 120Z" fill="url(#fill)"/><path d="M0 105 L25 99 48 91 70 96 94 74 117 81 140 61 164 67 187 42 210 47 233 21 255 32 280 48 300 56 320 62" fill="none" stroke="#20c997" stroke-width="2.5"/></svg><div class="row muted small"><span>Nov 30, 2025</span><span>Mar 15, 2026</span></div></div>
+<div class="notice">SIMULATED DATA ONLY. Historical balances, returns and transactions are illustrative entries created for this personal demo. They are not verified exchange records, bank statements or proof of funds.</div>
+</section>
+<section class="page" id="markets"><div class="eyebrow">Explore · <span id="marketConnection">Live feed connecting</span></div><h1>Markets</h1><div class="tabs"><button class="pill active">Crypto</button><button class="pill">Forex</button><button class="pill">Metals</button></div>
+<div class="card"><div class="row"><b>BTC / USD</b><span class="positive">+1.82%</span></div><div class="balance" id="btcMarketPrice">$--</div><div class="muted small" id="btcMarketMeta">Connecting to live market feed…</div><svg class="chart" viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0 95 L25 83 48 90 70 66 94 74 117 55 140 70 164 45 187 53 210 28 233 38 255 20 280 34 300 16 320 22" fill="none" stroke="#20c997" stroke-width="2.5"/></svg></div>
+<div class="card"><div class="asset"><div class="coin">₿</div><div style="flex:1"><b>Bitcoin</b><div class="muted small">BTC / USD</div></div><b id="btcListPrice">$--</b></div><div class="asset"><div class="coin">◆</div><div style="flex:1"><b>Ethereum</b><div class="muted small">ETH / USD</div></div><b id="ethListPrice">$--</b></div><div class="asset"><div class="coin">Ł</div><div style="flex:1"><b>Litecoin</b><div class="muted small">LTC / USD</div></div><b id="ltcListPrice">$--</b></div></div><div class="notice">Crypto quotes are fetched from a public exchange market-data feed. Forex and metals are not connected in this demo.</div></section>
+<section class="page" id="trade"><div class="eyebrow">Order panel</div><h1>Trade</h1><div class="card"><label class="muted small">Market</label><select id="pair"><option>BTC / USD</option><option>ETH / USD</option><option>LTC / USD</option></select><label class="muted small">Order type</label><select id="type"><option>Spot</option><option>Futures · Demo</option></select><label class="muted small">Amount (USD)</label><input id="amount" type="number" placeholder="Enter amount" value="100"><label class="muted small">Leverage (simulation only)</label><select id="lev"><option>1x</option><option>5x</option><option>10x</option><option>20x</option><option>50x</option></select><div class="actions"><button class="buy" onclick="place('Buy / Long')">Buy / Long</button><button class="sell" onclick="place('Sell / Short')">Sell / Short</button></div><p id="orderMsg" class="muted small">Orders are local demo entries only. No real execution.</p></div>
+<div class="card"><b>Risk controls</b><div class="row" style="margin-top:13px"><span class="muted">Stop Loss</span><span class="tag">Coming in demo engine</span></div><div class="row" style="margin-top:13px"><span class="muted">Take Profit</span><span class="tag">Coming in demo engine</span></div><div class="row" style="margin-top:13px"><span class="muted">Liquidation estimate</span><span class="tag">Coming in demo engine</span></div></div></section>
+<section class="page" id="wallet"><div class="eyebrow">Assets &amp; transfers</div><h1>Wallet</h1><div class="card"><div class="row"><span class="muted">Portfolio value</span><b>$9,804.00</b></div><div class="divider"></div><div class="row"><span>BTC</span><b>$3,922</b></div><div class="row" style="margin-top:12px"><span>LTC</span><b>$2,941</b></div><div class="row" style="margin-top:12px"><span>ETH</span><b>$2,941</b></div></div><div class="card"><b>Linked bank · Vietcombank</b><p class="muted small">Account holder: Ngô Hoàng Tú</p><p>Account number · ••••••••3215</p><span class="tag">Masked demo profile</span><div class="notice">No real bank connection. Deposit and withdrawal history below is simulated and does not represent actual transfers.</div></div></section>
+<section class="page" id="history"><div class="eyebrow">Account activity</div><h1>History</h1><div class="card"><div class="row"><b>Nov 30, 2025</b><span class="positive">Simulated deposit</span></div><div class="row"><span class="muted small">Initial capital · converted from VND</span><b>+$1,176.47</b></div><div class="history"><div class="row"><b>Dec 2025 – Feb 2026</b><span class="tag">Trading period</span></div><div class="muted small">Illustrative BTC / silver-themed asset / BNC allocation and trading activity. Individual fills are not reconstructed as verified events.</div></div><div class="history"><div class="row"><b>Mar 15, 2026</b><span class="positive">Illustrative peak</span></div><div class="row"><span class="muted small">Portfolio value</span><b>$15,700+</b></div></div><div class="history"><div class="row"><b>Current snapshot</b><span class="tag">Portfolio</span></div><div class="row"><span class="muted small">BTC + LTC + ETH</span><b>$9,804</b></div></div></div></section>
+<section class="page" id="profile"><div class="eyebrow">Account settings</div><h1>Profile</h1><div class="card"><div class="coin" style="width:54px;height:54px;font-size:20px">NT</div><h2>Ngô Hoàng Tú</h2><div class="muted small">TradeLab Demo · TL-2025-0315</div><div class="divider"></div><div class="row"><span class="muted">Display language</span><b>English</b></div><div class="row" style="margin-top:12px"><span class="muted">Display currency</span><b>USD ($)</b></div><div class="row" style="margin-top:12px"><span class="muted">Bank</span><b>Vietcombank</b></div><div class="row" style="margin-top:12px"><span class="muted">Account</span><b>••••••••3215</b></div></div><div class="notice">TradeLab is an independent personal simulator and is not affiliated with Mitrade, Binance, Vietcombank or any financial institution.</div></section>
+</main>
+<nav class="bottom">
+<button class="nav active" onclick="show('home',this)"><i>⌂</i>Home</button>
+<button class="nav" onclick="show('markets',this)"><i>◈</i>Markets</button>
+<button class="nav" onclick="show('trade',this)"><i>⇄</i>Trade</button>
+<button class="nav" onclick="show('wallet',this)"><i>▣</i>Wallet</button>
+<button class="nav" onclick="show('profile',this)"><i>◉</i>Profile</button>
+</nav>
+<script>
+const BASE = { BTCUSDT:88420.50, ETHUSDT:3180.20, LTCUSDT:96.40 };
+const state = { BTCUSDT:BASE.BTCUSDT, ETHUSDT:BASE.ETHUSDT, LTCUSDT:BASE.LTCUSDT };
+const initialUsd = { BTC:3922, LTC:2941, ETH:2941 };
+const units = {
+ BTC: initialUsd.BTC / BASE.BTCUSDT,
+ LTC: initialUsd.LTC / BASE.LTCUSDT,
+ ETH: initialUsd.ETH / BASE.ETHUSDT
+};
+let socket, retryTimer, pollTimer;
+const fmt = n => '$' + Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function setText(id, value){const e=document.getElementById(id);if(e)e.textContent=value;}
+function renderLive(){
+ const btc=state.BTCUSDT, eth=state.ETHUSDT, ltc=state.LTCUSDT;
+ setText('btcMarketPrice',fmt(btc)); setText('btcListPrice',fmt(btc));
+ setText('ethListPrice',fmt(eth)); setText('ltcListPrice',fmt(ltc));
+ const bv=units.BTC*btc, lv=units.LTC*ltc, ev=units.ETH*eth, total=bv+lv+ev;
+ setText('btcHolding',fmt(bv)); setText('ltcHolding',fmt(lv)); setText('ethHolding',fmt(ev));
+ setText('invested',fmt(total)); setText('total',fmt(total));
+ setText('btcMarketMeta','Live BTC/USDT market quote · USD display');
+}
+function feedStatus(connected){
+ const badge=document.getElementById('feedStatus');
+ if(badge){badge.textContent=connected?'LIVE MARKET':'RECONNECTING';badge.style.color=connected?'#20c997':'#ffbd69';}
+ setText('marketConnection',connected?'Live crypto prices':'Reconnecting to market feed');
+}
+function connectFeed(){
+ try{
+  if(socket){socket.onclose=null;socket.close();}
+  socket=new WebSocket('wss://stream.binance.com:9443/stream?streams=btcusdt@ticker/ethusdt@ticker/ltcusdt@ticker');
+  socket.onopen=()=>{feedStatus(true); if(retryTimer)clearTimeout(retryTimer);};
+  socket.onmessage=(event)=>{
+   try{
+    const msg=JSON.parse(event.data), d=msg.data;
+    if(!d || !d.s || !d.c)return;
+    if(state[d.s]!==undefined){state[d.s]=Number(d.c);renderLive();}
+   }catch(e){}
+  };
+  socket.onerror=()=>feedStatus(false);
+  socket.onclose=()=>{feedStatus(false);retryTimer=setTimeout(connectFeed,5000);};
+ }catch(e){feedStatus(false);retryTimer=setTimeout(connectFeed,5000);}
+}
+async function fallbackPoll(){
+ try{
+  const r=await fetch('https://api.binance.com/api/v3/ticker/price?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22LTCUSDT%22%5D',{cache:'no-store'});
+  if(!r.ok)throw new Error('Market API unavailable');
+  const arr=await r.json();
+  arr.forEach(x=>{if(state[x.symbol]!==undefined)state[x.symbol]=Number(x.price);});
+  renderLive();
+  if(!socket || socket.readyState!==WebSocket.OPEN)feedStatus(true);
+ }catch(e){if(!socket || socket.readyState!==WebSocket.OPEN)feedStatus(false);}
+}
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));if(el)el.classList.add('active')}
+function place(side){
+ let amt=Number(document.getElementById('amount').value||0);
+ let pair=document.getElementById('pair').value;
+ let lev=document.getElementById('lev').value;
+ document.getElementById('orderMsg').textContent=amt>0?side+' '+pair+' · $'+amt.toLocaleString('en-US')+' · '+lev+' · Demo order recorded locally.':'Enter a valid amount.';
+}
+renderLive(); connectFeed(); fallbackPoll(); pollTimer=setInterval(fallbackPoll,15000);
+</script>
+</body></html>
